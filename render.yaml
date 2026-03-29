@@ -1,13 +1,17 @@
-# Blueprint ל-Render: https://render.com/docs/blueprint-spec
-# ב-Dashboard: New → Blueprint → חברו את הריפו ושמרו.
+# Blueprint — https://docs.render.com/docs/blueprint-spec
+# ב-Dashboard: Blueprints → New Blueprint Instance → בחרו repo jdfrid/light-rail
 
 services:
   - type: web
     name: light-rail
     runtime: docker
+    plan: free
+    region: frankfurt
+    repo: https://github.com/jdfrid/light-rail.git
+    branch: main
+    autoDeployTrigger: commit
     dockerfilePath: ./Dockerfile
     dockerContext: .
-    plan: free
     healthCheckPath: /api/health
     envVars:
       - key: ADMIN_TOKEN

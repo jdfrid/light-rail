@@ -55,13 +55,16 @@ npm run dev
 
 ## פריסה ל-Render.com
 
-נוספו `Dockerfile` (בניית frontend + הרצת FastAPI), `render.yaml` (Blueprint) ו־`.dockerignore`.
+נוספו `Dockerfile`, `render.yaml` (Blueprint) ו־`.dockerignore`. אי אפשר לפתוח את חשבון Render בשבילך — אחרי הדחיפה ל־GitHub מבצעים את הצעדים הבאים פעם אחת:
 
-1. דחפו את מאגר `light-rail` ל־GitHub (או GitLab/Bitbucket ש־Render תומכים בהם).
-2. ב-[Render Dashboard](https://dashboard.render.com): **New → Blueprint** → בחרו את הריפו ואת הקובץ `render.yaml`.
-3. אחרי הפריסה: כתובת האתר תהיה כמו `https://light-rail.onrender.com`. ה־API והאתר **באותו דומיין** (`/api/...` ו־`/`).
-4. ב-**Environment** של השירות: העתיקו את `ADMIN_TOKEN` (נוצר אוטומטית מ־Blueprint) לשימוש ב־`/admin`.
+1. היכנסו ל-[Render Dashboard](https://dashboard.render.com) (או הירשמו).
+2. חברו את GitHub: **Account Settings → Git Provider → Connect GitHub**, והתקינו את אפליקציית Render על ארגון/משתמש שבו נמצא הריפו [jdfrid/light-rail](https://github.com/jdfrid/light-rail).
+3. **Blueprints** (בתפריט) → **New Blueprint Instance**.
+4. בחרו את הריפו `jdfrid/light-rail` ואת הענף `main`. Render יזהה את `render.yaml` בשורש.
+5. אשרו את יצירת השירות (שם ברירת מחדל: `light-rail`, אזור `Frankfurt`, תוכנית Free).
+6. המתינו לסיום **Build** ו־**Deploy** (כמה דקות בפעם הראשונה).
+7. פתחו את כתובת ה־`.onrender.com` של השירות. ב־**Environment** של אותו Web Service העתיקו את `ADMIN_TOKEN` (נוצר אוטומטית) לשימוש ב־`/admin`.
 
-בדיקת בריאות: `GET /api/health`.
+בדיקת בריאות: `GET /api/health`. ה־API והאתר באותו דומיין (`/api/...`, `/`).
 
-**הערה:** בשרת חינמי הדיסק עלול להתאפס בין פריסות; SQLite יאוכל מחדש עם נתוני הזרע. לנתונים קבועים בעתיד — PostgreSQL ב־Render.
+**הערה:** בשרת חינמי הדיסק מתאפס; SQLite יתמלא מחדש מנתוני הזרע. לנתונים קבועים — PostgreSQL ב־Render.
