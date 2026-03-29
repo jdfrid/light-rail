@@ -59,8 +59,12 @@ npm run dev
 
 1. היכנסו ל-[Render Dashboard](https://dashboard.render.com) (או הירשמו).
 2. חברו את GitHub: **Account Settings → Git Provider → Connect GitHub**, והתקינו את אפליקציית Render על ארגון/משתמש שבו נמצא הריפו [jdfrid/light-rail](https://github.com/jdfrid/light-rail).
-3. **Blueprints** (בתפריט) → **New Blueprint Instance**.
-4. בחרו את הריפו `jdfrid/light-rail` ואת הענף `main`. Render יזהה את `render.yaml` בשורש.
+3. **לפתוח את מסך ה-Blueprints וליצור פריסה מהקובץ `render.yaml`:**
+   - בצד שמאל של ה-Dashboard יש תפריט. לחפש את **Blueprints** (לפעמים תחת תפריט «More» או סמל ☰ אם התפריט מכווץ).
+   - ללחוץ **Blueprints**.
+   - בפנים ללחוץ על הכפתור **New Blueprint Instance** (או **New** ליד Blueprints — ניסוח דומה: יצירת שירותים מתוך קובץ `render.yaml` שב-Git).
+   - זה *לא* אותו דבר כמו «Web Service» רגיל: כאן Render קורא את `render.yaml` מהריפו ויוצר את מה שמוגדר שם (אצלנו — שירות Web אחד בשם `light-rail`).
+4. במסך שיופיע: לבחור את הריפו **`jdfrid/light-rail`** (או לחבר אותו אם הוא לא מופיע — ודאו שסיימתם סעיף 2). לבחור ענף **`main`**. Render אמור להציג שימוש ב־`render.yaml` בשורש הריפו.
 5. אשרו את יצירת השירות (שם ברירת מחדל: `light-rail`, אזור `Frankfurt`, תוכנית Free).
 6. המתינו לסיום **Build** ו־**Deploy** (כמה דקות בפעם הראשונה).
 7. פתחו את כתובת ה־`.onrender.com` של השירות. ב־**Environment** של אותו Web Service העתיקו את `ADMIN_TOKEN` (נוצר אוטומטית) לשימוש ב־`/admin`.
