@@ -2,6 +2,14 @@
 
 מערכת לפי מסמכי האפיון: **אתר לגולש** (חיפוש, תחנות, קטגוריות, מפה, עמוד עסק) ו־**API** עם **נקודת כניסה לניהול** (הוספת עסק + אסימון).
 
+פרויקט זה הוא **מאגר Git עצמאי** (לא חלק מ־ebay-deals). אם יצרתם ריפו ריק ב־GitHub:
+
+```bash
+# משורש המאגר (אותה תיקייה שבה נמצא README זה)
+git remote add origin https://github.com/YOUR_USER/YOUR_REPO.git
+git push -u origin main
+```
+
 ## מה כלול (שלב א׳)
 
 - דף בית עם חיפוש, קיצורי תחנות וקטגוריות, מפת OSM (Leaflet), כרטיסי עסק
@@ -16,7 +24,7 @@
 ### Backend (פורט 8008)
 
 ```bash
-cd light-rail/backend
+cd backend
 pip install -r requirements.txt
 set ADMIN_TOKEN=dev-admin-change-me
 python -m uvicorn app.main:app --reload --host 127.0.0.1 --port 8008
@@ -27,7 +35,7 @@ python -m uvicorn app.main:app --reload --host 127.0.0.1 --port 8008
 ### Frontend (פורט 5173)
 
 ```bash
-cd light-rail/frontend
+cd frontend
 npm install
 npm run dev
 ```
