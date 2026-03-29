@@ -1,5 +1,9 @@
+from pathlib import Path
+
 from fastapi import Depends, FastAPI, Header, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
 from sqlalchemy import func, or_, select
 from sqlalchemy.orm import Session, joinedload
 
@@ -356,6 +360,30 @@ def create_app() -> FastAPI:
         if changed_geo:
             rebuild_links_for_business(db, business_id)
         return {"ok": True}
+
+    dist = Path(settings.frontend_dist).resolve() if settings.frontend_dist.strip() else None
+    if dist and dist.is_dir():
+        assets_dir = dist / "assets"
+        index_file = dist / "index.html"
+        if assets_dir.is_dir():
+            app.mount("/assets", StaticFiles(directory=str(assets_dir)), name="fe_assets")
+
+        @app.get("/")
+        def fe_index():
+            return FileResponse(index_file)
+
+        @app.get("/{full_path:path}")
+        def fe_spa(full_path: str):
+            if full_path.startswith("api"):
+                raise HTTPException(status_code=404, detail="Not found")
+            target = (dist / full_path).resolve()
+            try:
+                target.relative_to(dist)
+            except ValueError:
+                raise HTTPException(status_code=404, detail="Not found")
+            if target.is_file():
+                return FileResponse(target)
+            return FileResponse(index_file)
 
     return app
 

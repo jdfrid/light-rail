@@ -1,0 +1,16 @@
+# Blueprint ל-Render: https://render.com/docs/blueprint-spec
+# ב-Dashboard: New → Blueprint → חברו את הריפו ושמרו.
+
+services:
+  - type: web
+    name: light-rail
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: ADMIN_TOKEN
+        generateValue: true
+      - key: CORS_ORIGINS
+        value: "*"

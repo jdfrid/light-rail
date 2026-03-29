@@ -52,3 +52,16 @@ npm run dev
 - `frontend/src/` — דפים ורכיבים (RTL, עברית)
 
 נתוני המפה והתחנות הם **להדגמה בלבד** ואינם מחייבים את תוואי הרשות הרשמי.
+
+## פריסה ל-Render.com
+
+נוספו `Dockerfile` (בניית frontend + הרצת FastAPI), `render.yaml` (Blueprint) ו־`.dockerignore`.
+
+1. דחפו את מאגר `light-rail` ל־GitHub (או GitLab/Bitbucket ש־Render תומכים בהם).
+2. ב-[Render Dashboard](https://dashboard.render.com): **New → Blueprint** → בחרו את הריפו ואת הקובץ `render.yaml`.
+3. אחרי הפריסה: כתובת האתר תהיה כמו `https://light-rail.onrender.com`. ה־API והאתר **באותו דומיין** (`/api/...` ו־`/`).
+4. ב-**Environment** של השירות: העתיקו את `ADMIN_TOKEN` (נוצר אוטומטית מ־Blueprint) לשימוש ב־`/admin`.
+
+בדיקת בריאות: `GET /api/health`.
+
+**הערה:** בשרת חינמי הדיסק עלול להתאפס בין פריסות; SQLite יאוכל מחדש עם נתוני הזרע. לנתונים קבועים בעתיד — PostgreSQL ב־Render.
